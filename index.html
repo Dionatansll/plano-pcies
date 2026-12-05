@@ -234,6 +234,7 @@ footer{color:var(--muted);font-size:13px}
 <div class="view" id="v-metas" hidden>
 <section>
 <h2>Metas diárias</h2>
+<div class="btns" style="margin:0 0 10px;align-items:center"><a class="btn alt" href="#" id="m-prev">Semana anterior</a><select id="m-week" aria-label="Escolher semana" style="padding:8px;font:inherit"></select><a class="btn alt" href="#" id="m-next">Próxima semana</a></div>
 <p class="sub" id="m-sub"></p>
 <div class="metacard" style="margin-top:12px"><label class="task" id="m-task"></label></div>
 <div class="btns" id="m-days" style="margin-top:12px"></div>
@@ -1355,15 +1356,19 @@ function fmtH(m){var h=m/60;return (h>=10?Math.round(h):Math.round(h*10)/10).toS
 function pctTxt(a,q){return q>0?(Math.round(a*1000/q)/10).toString().replace(".",",")+"%":"-"}
 function curWeek(){var wk=firstOpen();return wk>=W.length?W.length-1:wk}
 function renderTop(){var t=totals();$("s-dias").textContent=t.n;$("s-horas").textContent=fmtH(t.m);$("s-seq").textContent=streak();$("s-taxa").textContent=pctTxt(t.a,t.q)}
-var metaDay=null;
+var metaDay=null,metaWeek=null;
+function goWeek(n){n=Math.max(0,Math.min(W.length-1,n));metaWeek=n===curWeek()?null:n;renderMetas()}
+$("m-prev").addEventListener("click",function(e){e.preventDefault();goWeek((metaWeek==null?curWeek():metaWeek)-1)});
+$("m-next").addEventListener("click",function(e){e.preventDefault();goWeek((metaWeek==null?curWeek():metaWeek)+1)});
+$("m-week").addEventListener("change",function(){goWeek(+this.value)});
 function renderMetas(){
-  var wk=curWeek(),d=new Date(),k=metaDay==null?dayIdx(d):metaDay,l=getLog(),key=dkey(d);
+  var wk=metaWeek==null?curWeek():metaWeek,__s=$("m-week");__s.innerHTML="";W.forEach(function(w,n){var o=document.createElement("option");o.value=n;o.textContent="Semana "+(n+1)+(n===curWeek()?" (atual)":"")+": "+w[0];__s.appendChild(o)});__s.value=wk;var d=new Date(),k=metaDay==null?dayIdx(d):metaDay,l=getLog(),key=dkey(d);
   $("m-sub").textContent="Semana "+(wk+1)+", "+W[wk][0]+". Escolha o dia e marque quando terminar.";
   var lab=$("m-task");lab.innerHTML="";
   var texts=dayTexts(wk,W[wk]);
   var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!state[wk+"-d"+k];
   cb.addEventListener("change",function(){state[wk+"-d"+k]=cb.checked;save();renderMetas()});
-  var sp=document.createElement("span");var bn=document.createElement("b");bn.textContent=DAYS[k]+(k===dayIdx(d)&&metaDay==null?" (hoje): ":": ");sp.appendChild(bn);richText(sp,texts[k]);
+  var sp=document.createElement("span");var bn=document.createElement("b");bn.textContent=DAYS[k]+(k===dayIdx(d)&&metaDay==null&&metaWeek==null?" (hoje): ":": ");sp.appendChild(bn);richText(sp,texts[k]);
   lab.appendChild(cb);lab.appendChild(sp);
   var bx=$("m-days");bx.innerHTML="";
   DAYS.forEach(function(n,i){var a=document.createElement("a");a.href="#";a.className="btn"+(i===k?"":" alt");a.textContent=n.slice(0,3);a.addEventListener("click",function(e){e.preventDefault();metaDay=i;renderMetas()});bx.appendChild(a)});
