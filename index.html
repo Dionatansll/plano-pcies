@@ -296,7 +296,7 @@ footer{color:var(--muted);font-size:13px}
 <div class="view" id="v-simu" hidden>
 <section>
 <h2>Simulados</h2>
-<p class="sub">Um simulado por semana, no formato de uma prova de verdade: 100 questões, 4 horas, com as matérias na proporção das provas anteriores de Auxiliar da PC-ES (2006, 2011 e 2019). Sem consultar nada. O ideal é fazer no último dia da semana e usar a correção como a revisão do dia.</p>
+<p class="sub">Simulado opcional, fora do cronograma semanal: 100 questões, 4 horas, com as matérias na proporção das provas anteriores de Auxiliar da PC-ES (2006, 2011 e 2019). Faça quando quiser treinar a prova completa, sem consultar nada.</p>
 <div class="stats" style="margin-top:12px">
 <div class="stat"><b id="sm-n">1</b><span>próximo simulado</span></div>
 <div class="stat"><b>100</b><span>questões</span></div>
@@ -305,7 +305,7 @@ footer{color:var(--muted);font-size:13px}
 </div>
 </section>
 <section>
-<h2>1. Abra o simulado da semana</h2>
+<h2>1. Abra o próximo simulado</h2>
 <p class="sub">Os 20 simulados já estão prontos na sua pasta do TEC, cada um com 100 questões sorteadas de provas da área policial, nesta proporção por matéria. É só abrir, fazer e voltar aqui para lançar o resultado.</p>
 <div class="btns"><a class="btn" id="sm-open" href="#" target="_blank" rel="noopener">Abrir o simulado</a></div>
 <p class="sub" id="sm-open-sub"></p>
@@ -463,7 +463,7 @@ footer{color:var(--muted);font-size:13px}
 <li><b>60 min:</b> 30 questões, no caderno e na faixa que o plano do dia indica.</li>
 <li><b>10 a 20 min:</b> anotar o motivo de cada erro.</li>
 </ol>
-<p class="sub">A semana começa no sábado. Do 1º ao 6º dia: 30 questões por dia, e o 6º dia (quinta) é o bloco misto. 7º dia (sexta): dia fixo de revisão do caderno de erros, com as erradas desta semana e das 2 anteriores.</p>
+<p class="sub">A semana começa no sábado. Do 1º ao 6º dia: 30 questões por dia, e o 6º dia (quinta) é o das questões da semana (100 a partir da semana 3). 7º dia (sexta): revisão dos temas em que você não passou de 70% e 40 min de Raciocínio Lógico.</p>
 <h3>Meta de acerto</h3>
 <p class="sub">Só avance de matéria quando o caderno passar de 70%. Abaixo disso, reveja o tópico em que mais errou.</p>
 </aside>
@@ -829,15 +829,16 @@ function ptTop(a){var m=[];String(a||"").split(" | ").forEach(function(x){var r=
 var PTQ=[["Morfologia (Classes de Palavras)","Substantivo","Substantivo e Artigo"],["Adjetivo (e os exercícios de Substantivo e Artigo)","Advérbio","Preposição"],["Pronomes Pessoais","Pronomes Demonstrativos e Pronomes Indefinidos","Pronomes Relativos e Verbo"],["Verbo","Verbo, Numeral e Conjunção","Conjunção"],["Conjunção e Orações Coordenadas","Orações Subordinadas Substantivas, Adjetivas e Adverbiais","Orações Subordinadas e Pontuação"],["Pontuação","Pontuação e Concordância (Verbal e Nominal)","Concordância (Verbal e Nominal)"],["Concordância (Verbal e Nominal) e Regência","Regência","Crase"],["Ortografia","Ortografia","Ortografia"],["Ortografia e Coerência. Coesão","Coerência. Coesão e Colocação Pronominal","Reescrita de Frases. Substituição de Palavras ou Trechos de Texto."],["Reescrita de Frases e Interpretação de Textos (Compreensão)","Interpretação de Textos (Compreensão)","Tipologia e Gênero Textual"],["Tipologia e Gênero Textual"]];
 function ptQ(i,k){var cq=cadQ(i,k*2);if(cq)return cq;var t=(PTQ[i]&&PTQ[i][k])||ptTop(PTA[i]&&PTA[i][k]);return "do assunto da aula: [[g_pt]]. Abra a aba Índice do caderno (Organizar por Matéria e Assunto) e entre em \""+t+"\", começando pela primeira ainda não resolvida"}
 function dayTexts(i,w){var a=dayTexts0(i,w);if(!a||!a.length)return a;
-  a[5]="Resumo e questões da semana, só do que você já estudou nela. 1) Faça o resumo ou mapa mental das aulas da semana, de Português e da matéria (45 min). 2) Resolva 50 questões desses assuntos: comece pelas erradas dos cadernos de sábado, domingo, segunda, terça e quarta e complete até 50 com outras do mesmo assunto (1 h 15). 3) Anote o que errar de novo.";
-  a[6]=a[6]+" Simulado da semana: aba Simulados, 100 questões com cronômetro (4 h). Se faltar tempo, faça metade (2 h) e lance o resultado mesmo assim. Meta: 70% por matéria. A matéria que ficar abaixo de 70% volta na revisão de sexta da semana seguinte, junto com as erradas.";
+  var NQ=i<2?50:100;
+  a[5]="Resumo e "+NQ+" questões da semana, só do que você já estudou nela. 1) Faça o resumo ou mapa mental das aulas da semana (45 min). 2) Resolva "+NQ+" questões desses assuntos"+(NQ===100?" (cerca de 2 h 30)":"")+". 3) Anote o que errar.";
+  a[6]="Revisão dos temas das questões de quinta em que você não passou de 70%. No TEC, abra o caderno de quinta, aba Estatísticas, e veja o aproveitamento por assunto. Para cada um abaixo de 70%: releia o resumo, anote a regra de cada erro e refaça as erradas.";
   var QI={
   1:"Abra o caderno único ([[cad110800928]]) e faça da questão 1 à 50, na ordem.",
-  2:"Abra o caderno único ([[cad110801659]]) e faça da questão 1 à 50, na ordem.",
-  3:"Abra o caderno único ([[cad110801740]]) e faça da questão 1 à 50, na ordem."};
-  if(QI[i])a[5]="Resumo e 50 questões da semana. 1) Faça o resumo ou mapa mental das aulas da semana (45 min). 2) "+QI[i]+" 3) Anote o que errar.";
+  2:"Abra o caderno único ([[cad110805506]]) e faça da questão 1 à 100, na ordem.",
+  3:"Abra o caderno único ([[cad110805536]]) e faça da questão 1 à 100, na ordem."};
+  if(QI[i])a[5]="Resumo e "+NQ+" questões da semana. 1) Faça o resumo ou mapa mental das aulas da semana (45 min). 2) "+QI[i]+" 3) Anote o que errar.";
   if(i!==17){var RL=["Estruturas Lógicas: Proposição Lógica Simples (aula na Nova, 25 min)","Estruturas Lógicas: Proposição Lógica Simples (aula na Nova, 25 min)","Estruturas Lógicas: Tabela Verdade (aula na Nova, 42 min)","Estruturas Lógicas: Equivalência Lógica e Equivalência Condicional (aula na Nova, 29 min)","Estruturas Lógicas: Negação Lógica e Negação Condicional (aula na Nova, 34 min)","Lógica de Argumentação: Representação de Argumentos (aula na Nova, 11 min)"],RP=["proposições e tabela-verdade","equivalências e negações","argumentação","porcentagem","regra de três, razão e proporção"];
-  a[6]=a[6]+" Bloco de Raciocínio Lógico (cerca de 40 min a 1 h): "+(i<RL.length?RL[i]+", depois 15 questões desse assunto":"15 questões de "+RP[(i-RL.length)%RP.length]+", revendo a regra do que errar")+" no [[g_rl]] (entre pela aba Índice; se o assunto não estiver lá, filtre no TEC).";}
+  a[6]=a[6]+" Depois, Raciocínio Lógico (40 min): "+(i<RL.length?RL[i]+", depois 15 questões desse assunto":"15 questões de "+RP[(i-RL.length)%RP.length]+", revendo a regra do que errar")+" no [[g_rl]] (entre pela aba Índice; se o assunto não estiver lá, filtre no TEC).";}
   if(i===14||i===15){a[2]=a[2]+" Hoje, no lugar do bloco de questões, faça um simulado completo (aba Simulados, 100 questões em 4 h) e corrija amanhã.";a[3]=a[3]+" Feche lacunas: semana 10 domingo (Outras Medidas Cautelares não tem assunto próprio no TEC) e semana 21 terça (Atualidades sem caderno pronto): no TEC, filtre só esse assunto com Área Policial e resolva 30 questões."}
   return a}
 function dayTexts0(i,w){
@@ -1305,7 +1306,7 @@ function save(){
 function render(){
   var l=lst();$("sm-n").textContent=l.length+1;
   var nx=Math.min(l.length+1,IDS.length),op=$("sm-open");op.href=turl(nx);op.textContent="Abrir o simulado "+nx+" no TEC";
-  $("sm-open-sub").textContent=l.length>=IDS.length?"Você já fez todos os simulados prontos. Peça novos e eu gero mais.":"Sugestão: faça no último dia da semana, sem consultar nada, e lance o resultado abaixo.";
+  $("sm-open-sub").textContent=l.length>=IDS.length?"Você já fez todos os simulados prontos. Peça novos e eu gero mais.":"Opcional: faça quando tiver 4 horas livres, sem consultar nada.";
   var lk=$("sm-links");lk.innerHTML="";IDS.forEach(function(id,i){var a=document.createElement("a");a.className="btn"+(i<l.length?" alt":"");a.href=turl(i+1);a.target="_blank";a.rel="noopener";a.textContent=(i<l.length?"✓ ":"")+"Simulado "+(i+1);lk.appendChild(a)});
   var h=$("sm-hist");h.innerHTML="";var mt=$("sm-mat");mt.innerHTML="";
   if(!l.length){var p=document.createElement("p");p.className="sub";p.textContent="Nenhum simulado ainda. Faça o primeiro e lance o resultado acima.";h.appendChild(p);$("sm-tip").textContent="";return}
