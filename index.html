@@ -463,7 +463,7 @@ footer{color:var(--muted);font-size:13px}
 <li><b>60 min:</b> 30 questões, no caderno e na faixa que o plano do dia indica.</li>
 <li><b>10 a 20 min:</b> anotar o motivo de cada erro.</li>
 </ol>
-<p class="sub">A semana começa no sábado. Do 1º ao 6º dia: 30 questões por dia, e o 6º dia (quinta) é o das questões da semana (100 a partir da semana 3). 7º dia (sexta): revisão dos temas em que você não passou de 70% e 40 min de Raciocínio Lógico.</p>
+<p class="sub">A semana começa no sábado. Do 1º ao 6º dia: 30 questões por dia, e o 6º dia (quinta) é o das questões da semana (100 a partir da semana 3). 7º dia (sexta): revisão dos temas em que você não passou de 65% e 40 min de Raciocínio Lógico.</p>
 <h3>Meta de acerto</h3>
 <p class="sub">Só avance de matéria quando o caderno passar de 70%. Abaixo disso, reveja o tópico em que mais errou.</p>
 </aside>
@@ -831,7 +831,9 @@ function ptQ(i,k){var cq=cadQ(i,k*2);if(cq)return cq;var t=(PTQ[i]&&PTQ[i][k])||
 function dayTexts(i,w){var a=dayTexts0(i,w);if(!a||!a.length)return a;
   var NQ=i<2?50:100;
   a[5]="Resumo e "+NQ+" questões da semana, só do que você já estudou nela. 1) Faça o resumo ou mapa mental das aulas da semana (45 min). 2) Resolva "+NQ+" questões desses assuntos"+(NQ===100?" (cerca de 2 h 30)":"")+". 3) Anote o que errar.";
-  a[6]="Revisão dos temas das questões de quinta em que você não passou de 70%. No TEC, abra o caderno de quinta, aba Estatísticas, e veja o aproveitamento por assunto. Para cada um abaixo de 70%: releia o resumo, anote a regra de cada erro e refaça as erradas.";
+  a[6]="Revisão dos temas das questões de quinta em que você não passou de 65%. No TEC, abra o caderno de quinta, aba Estatísticas, e veja o aproveitamento por assunto. Para cada um abaixo de 65%: releia o resumo, anote a regra de cada erro e refaça as erradas.";
+  var PDFS={1:["pdf02","110805756"]};
+  if(PDFS[i])a[6]="Primeiro leia o PDF dos seus erros ([["+PDFS[i][0]+"]]) e faça o caderno de revisão ([[cad"+PDFS[i][1]+"]]). "+a[6];
   var QI={
   1:"Abra o caderno único ([[cad110800928]]) e faça da questão 1 à 50, na ordem.",
   2:"Abra o caderno único ([[cad110805506]]) e faça da questão 1 à 100, na ordem.",
@@ -864,6 +866,8 @@ function richText(span,t){
     var m=part.match(/^\[\[(\w+)\]\]$/);
     var ym=m&&/^yt(\d+)$/.exec(m[1]);
     if(ym){var v=YTV[+ym[1]],a=document.createElement("a");a.href="https://www.youtube.com/watch?v="+v.id;a.target="_blank";a.rel="noopener";a.textContent=v.t+" ("+v.c+", "+v.m+" min)";a.style.color="var(--accent)";span.appendChild(a);return}
+    var pm=m&&/^pdf(\d+)$/.exec(m[1]);
+    if(pm){var p=document.createElement("a");p.href="https://dionatansll.github.io/plano-pcies/semana-"+pm[1]+"-revisao-erros.pdf";p.target="_blank";p.rel="noopener";p.textContent="abrir PDF da revisão";p.style.color="var(--accent)";span.appendChild(p);return}
     var cm=m&&/^cad(\d+)$/.exec(m[1]);
     if(cm){var a=document.createElement("a");a.href="https://www.tecconcursos.com.br/questoes/cadernos/"+cm[1];a.target="_blank";a.rel="noopener";a.textContent="abrir caderno no TEC";a.style.color="var(--accent)";span.appendChild(a)}
     else if(m&&TEC[m[1]]){var a=document.createElement("a");a.href=tecUrl(m[1]);a.target="_blank";a.rel="noopener";a.textContent=TEC[m[1]].n;a.style.color="var(--accent)";span.appendChild(a)}
