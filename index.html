@@ -833,6 +833,7 @@ function dayTexts(i,w){var a=dayTexts0(i,w);if(!a||!a.length)return a;
   a[5]="Resumo e "+NQ+" questões da semana, só do que você já estudou nela. 1) Faça o resumo ou mapa mental das aulas da semana (45 min). 2) Resolva "+NQ+" questões desses assuntos"+(NQ===100?" (cerca de 2 h 30)":"")+". 3) Anote o que errar.";
   a[6]="Revisão dos temas das questões de quinta em que você não passou de 65%. No TEC, abra o caderno de quinta, aba Estatísticas, e veja o aproveitamento por assunto. Para cada um abaixo de 65%: releia o resumo, anote a regra de cada erro e refaça as erradas.";
   var PDFS={1:["pdf02","110805756"]};
+  if(i===2)a[6]="Prioridade, Pronomes Relativos (você fez 13 de 35, 37%): releia a aula de Pronomes Relativos na Nova (30 min), anote a regra de cada erro (que, o qual, cujo, onde, quem) e refaça as 22 erradas no TEC. Depois, "+a[6].charAt(0).toLowerCase()+a[6].slice(1);
   if(PDFS[i])a[6]="Primeiro leia o PDF dos seus erros ([["+PDFS[i][0]+"]]) e faça o caderno de revisão ([[cad"+PDFS[i][1]+"]]). "+a[6];
   var QI={
   1:"Abra o caderno único ([[cad110800928]]) e faça da questão 1 à 50, na ordem.",
