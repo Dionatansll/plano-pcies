@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plano PM-MG Soldado</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--tx:#17211b;--mut:#5d6b63;--ac:#1d7a4d;--ac2:#e6f3ec;--bd:#d9e1dc;--warn:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#121714;--card:#1b231e;--tx:#e8efea;--mut:#9aa9a0;--ac:#4cc38a;--ac2:#1f3328;--bd:#2c3a32;--warn:#f0b35a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:0}
+.sub{color:var(--mut);font-size:.9rem;margin:2px 0 12px}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button,select,input[type=date]{font:inherit;padding:8px 12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px}
+button{cursor:pointer}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+a{color:var(--ac)}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.day{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.day.today{border:2px solid var(--ac);background:var(--ac2)}
+.day h3{margin:0 0 6px;font-size:1rem;display:flex;justify-content:space-between}
+.day h3 span{color:var(--mut);font-weight:400;font-size:.85rem}
+label.it{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+label.it input{width:20px;height:20px;margin-top:2px;flex:none}
+label.it.done{color:var(--mut);text-decoration:line-through}
+.tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:10px;background:var(--ac2);color:var(--ac);margin-left:6px}
+.free{color:var(--mut);font-style:italic}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:1.02rem}
+.hide{display:none}
+.note{font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Plano PM-MG Soldado</h1>
+  <p class="sub">Baseado no Plano de Estudos do Especialista (2 h por dia, 11 semanas) do seu curso na Nova. <a href="https://aluno.novaconcursos.com.br/#/curso-detalhes/19639" target="_blank" rel="noopener">abrir curso na Nova</a> · <a href="index.html">voltar ao plano da Polícia Científica</a></p>
+
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="note" id="ptxt"></div>
+
+  <div class="row">
+    <label for="start">Início do plano:</label>
+    <input type="date" id="start">
+    <span class="note" id="todaytxt"></span>
+  </div>
+
+  <div class="tabs">
+    <button id="t-plan" class="on">Plano por semana</button>
+    <button id="t-cont">Conteúdo e matérias</button>
+  </div>
+
+  <div id="v-plan">
+    <div class="row">
+      <button id="prev">&larr;</button>
+      <select id="wsel"></select>
+      <button id="next">&rarr;</button>
+      <span class="note" id="wtxt"></span>
+    </div>
+    <div class="grid" id="days"></div>
+    <p class="note">As durações são as aulas em vídeo da Nova, como no plano do curso. Depois de cada aula, resolva questões da mesma matéria na área Questões da Nova.</p>
+  </div>
+
+  <div id="v-cont" class="hide"></div>
+</div>
+
+<script>
+var SUBJ={
+ LP:"Língua Portuguesa",
+ RLM:"Raciocínio Lógico-Matemático",
+ CF:"Noções de Direito: Constituição da República Federativa do Brasil",
+ DH:"Noções de Direito: Direitos Humanos",
+ LINDB:"Noções de Direito: Lei n. 4.657/1942 (LINDB)",
+ ING:"Língua Inglesa"
+};
+var TOP={
+ LP:["Estudo de Texto, Tipologia Textual e Gêneros Textuais","Adequação Conceitual, Pertinência, Relevância e Articulação dos Argumentos","Figuras de Linguagem e Vícios de Linguagem e Qualidade da Boa Linguagem","Seleção Vocabular e Estilística","Acentuação Gráfica e Ortografia","Estrutura e Formação de Palavras, Classes de Palavras, Funções Sintáticas dos Pronomes Relativos, Emprego de Nomes e Pronomes, Emprego de Tempos e Modos Verbais","Frase, Oração e Período e Termos da Oração","Concordância Verbal e Nominal","Regência Verbal e Nominal","Emprego da Crase","Período Composto por Coordenação e Subordinação","Emprego dos Sinais de Pontuação","Colocação Pronominal","Literatura (em PDF)"],
+ ING:["Compreensão e Interpretação de Texto Escrito em Língua Inglesa","Itens Gramaticais Relevantes para a Compreensão dos Conteúdos Semânticos"],
+ CF:["Dos Princípios Fundamentais","Dos Direitos e Garantias Fundamentais: Dos Direitos e Deveres Individuais e Coletivos","Dos Direitos e Garantias Fundamentais: Da Nacionalidade","Dos Direitos e Garantias Fundamentais: Direitos Políticos","Da Organização do Estado","Da Organização dos Poderes: Poder Judiciário","Da Defesa do Estado e das Instituições Democráticas"],
+ LINDB:["Lei n. 4.657/1942 – Lei de Introdução às Normas do Direito Brasileiro"],
+ DH:["Declaração Universal dos Direitos Humanos","Pacto de São José da Costa Rica"],
+ RLM:["Análise e Interpretação de Representações de Figuras Planas","Conceitos e Aplicações Básicas de Estatística: População, Universo, Amostra, Amostragem e Variáveis","Conceitos e Aplicações Básicas de Estatística: Medidas de Tendência Central e Medidas de Dispersão","Conceitos e Aplicações Básicas de Estatística: Porcentagem","Estruturas e Diagramas Lógicos, Lógica de Primeira Ordem e Lógica de Argumentação","Lógica Sentencial (ou Proposicional)","Métrica","Modelagem de Situações-Problema por Meio de Equações do 1º e 2º Graus e Sistemas Lineares","Noções Básicas de Contagem","Noções Básicas de Probabilidade","Noções de Função","Operações com Conjuntos","Sequências Numéricas, Progressão Aritmética e Progressão Geométrica","Variação de Grandezas"]
+};
+/* semana -> 7 dias -> [matéria, minutos] */
+var P=[
+[[["LP",70],["RLM",58]],[["CF",73],["ING",63]],[["DH",66],["LINDB",64]],[["LP",38],["RLM",83]],[["CF",66],["ING",48]],[["DH",77],["LP",56]],[["RLM",55],["CF",62]]],
+[[["ING",51],["DH",82]],[["LP",59],["RLM",66]],[["CF",73],["ING",48]],[["LP",98],["RLM",20]],[["CF",74],["ING",59]],[["LP",54],["RLM",68]],[["CF",74],["ING",61]]],
+[[["LP",73],["RLM",66]],[["CF",75],["ING",47]],[["LP",83],["RLM",54]],[["CF",103],["ING",33]],[["LP",53]],[["RLM",64],["CF",71]],[["ING",63],["LP",65]]],
+[[["RLM",65],["CF",59]],[["ING",66],["LP",45]],[["RLM",86],["CF",46]],[["ING",47],["LP",89]],[["RLM",45],["CF",71]],[["ING",79],["LP",46]],[["RLM",71],["CF",57]]],
+[[["ING",62],["LP",46]],[["RLM",69],["CF",65]],[["ING",64],["LP",57]],[["RLM",72],["CF",66]],[["ING",62],["LP",54]],[["RLM",53],["CF",83]],[["ING",63],["LP",65]]],
+[[["RLM",77],["CF",59]],[["ING",61],["LP",69]],[["RLM",73],["CF",50]],[["ING",63],["LP",76]],[["RLM",59],["CF",68]],[["ING",84],["LP",53]],[["RLM",57],["CF",64]]],
+[[["ING",64],["LP",69]],[["RLM",42],["CF",59]],[["ING",59],["LP",79]],[["RLM",91],["CF",38]],[["ING",65],["LP",65]],[["RLM",52],["ING",65]],[["LP",73],["RLM",61]]],
+[[["ING",78],["LP",52]],[["RLM",78],["ING",53]],[["LP",69],["RLM",68]],[["ING",65],["LP",71]],[["RLM",75],["ING",55]],[["LP",67],["RLM",72]],[["ING",71],["LP",55]]],
+[[["RLM",73],["ING",64]],[["LP",71],["RLM",66]],[["ING",54],["LP",40]],[["RLM",46],["LP",85]],[["RLM",99],["LP",37]],[["RLM",78],["LP",53]],[["RLM",69],["LP",55]]],
+[[["RLM",78],["LP",55]],[["RLM",59],["LP",64]],[["RLM",75],["LP",57]],[["RLM",54],["LP",69]],[["RLM",60],["LP",72]],[["RLM",56],["LP",54]],[["RLM",88],["LP",41]]],
+[[["RLM",60],["RLM",60]],[["RLM",78],["RLM",56]],[["RLM",60],["RLM",60]],[["RLM",57],["RLM",70]],[["RLM",68],["RLM",48]],[],[]]
+];
+var KEY="pmmg_v1",ST;
+try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
+ST.done=ST.done||{};ST.top=ST.top||{};
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+function $(id){return document.getElementById(id)}
+function fmt(m){var h=Math.floor(m/60),r=m%60;return (h?h+" h ":"")+(r||!h?r+" min":"").trim()}
+function dayMin(d){return d.reduce(function(a,x){return a+x[1]},0)}
+var allItems=0;P.forEach(function(w){w.forEach(function(d){allItems+=d.length})});
+function curPos(){
+  if(!ST.start)return null;
+  var s=new Date(ST.start+"T00:00:00"),n=new Date();n.setHours(0,0,0,0);
+  var diff=Math.round((n-s)/86400000);
+  if(diff<0)return {before:-diff};
+  if(diff>=77)return {after:true};
+  return {w:Math.floor(diff/7),d:diff%7,n:diff+1};
+}
+var view=0;
+function render(){
+  var pos=curPos(),done=Object.keys(ST.done).filter(function(k){return ST.done[k]}).length;
+  var tot=0,dn=0;P.forEach(function(w,wi){w.forEach(function(d,di){d.forEach(function(x,k){tot+=x[1];if(ST.done[wi+"-"+di+"-"+k])dn+=x[1]})})});
+  $("pbar").style.width=(100*done/allItems)+"%";
+  $("ptxt").textContent=done+" de "+allItems+" aulas marcadas ("+Math.round(100*done/allItems)+"%) · "+fmt(dn)+" de "+fmt(tot)+" de vídeo";
+  $("todaytxt").textContent=!pos?"Escolha a data em que começou (ou vai começar) para destacar o dia de hoje.":pos.before?"Faltam "+pos.before+" dia(s) para começar.":pos.after?"O plano de 11 semanas já terminou.":"Hoje é o dia "+pos.n+" de 77 (semana "+(pos.w+1)+", dia "+(pos.d+1)+").";
+  var sel=$("wsel");if(!sel.options.length){P.forEach(function(w,i){var o=document.createElement("option");o.value=i;o.textContent="Semana "+(i+1);sel.appendChild(o)})}
+  sel.value=view;
+  var wm=P[view].reduce(function(a,d){return a+dayMin(d)},0);
+  $("wtxt").textContent=fmt(wm)+" de vídeo nesta semana";
+  var box=$("days");box.innerHTML="";
+  P[view].forEach(function(d,di){
+    var el=document.createElement("div");el.className="day"+(pos&&pos.w===view&&pos.d===di?" today":"");
+    var h=document.createElement("h3");h.innerHTML="<b>Dia "+(di+1)+(pos&&pos.w===view&&pos.d===di?" (hoje)":"")+"</b><span>"+(d.length?fmt(dayMin(d)):"livre")+"</span>";el.appendChild(h);
+    if(!d.length){var f=document.createElement("div");f.className="free";f.textContent="Dia livre: revise seus erros e refaça questões.";el.appendChild(f)}
+    d.forEach(function(x,k){
+      var key=view+"-"+di+"-"+k,lb=document.createElement("label"),cb=document.createElement("input");
+      cb.type="checkbox";cb.checked=!!ST.done[key];lb.className="it"+(cb.checked?" done":"");
+      cb.addEventListener("change",function(){ST.done[key]=cb.checked;save();render()});
+      var sp=document.createElement("span");sp.innerHTML=SUBJ[x[0]]+" <span class='tag'>"+fmt(x[1])+"</span>";
+      lb.appendChild(cb);lb.appendChild(sp);el.appendChild(lb);
+    });
+    box.appendChild(el);
+  });
+}
+function renderCont(){
+  var box=$("v-cont");box.innerHTML="<p class='note'>Aulas de cada matéria no seu curso da Nova. Marque o que já estudou.</p>";
+  ["LP","RLM","CF","LINDB","DH","ING"].forEach(function(s){
+    var tm=0;P.forEach(function(w){w.forEach(function(d){d.forEach(function(x){if(x[0]===s)tm+=x[1]})})});
+    var c=document.createElement("div");c.className="card";
+    var h=document.createElement("h3");h.textContent=SUBJ[s]+" · "+fmt(tm)+" no plano";c.appendChild(h);
+    TOP[s].forEach(function(t,i){
+      var key=s+"-"+i,lb=document.createElement("label"),cb=document.createElement("input");
+      cb.type="checkbox";cb.checked=!!ST.top[key];lb.className="it"+(cb.checked?" done":"");
+      cb.addEventListener("change",function(){ST.top[key]=cb.checked;save();lb.className="it"+(cb.checked?" done":"")});
+      var sp=document.createElement("span");sp.textContent=t;lb.appendChild(cb);lb.appendChild(sp);c.appendChild(lb);
+    });
+    box.appendChild(c);
+  });
+}
+function tab(p){$("v-plan").className=p?"":"hide";$("v-cont").className=p?"hide":"";$("t-plan").className=p?"on":"";$("t-cont").className=p?"":"on"}
+$("t-plan").onclick=function(){tab(true)};$("t-cont").onclick=function(){tab(false);renderCont()};
+$("prev").onclick=function(){view=Math.max(0,view-1);render()};
+$("next").onclick=function(){view=Math.min(P.length-1,view+1);render()};
+$("wsel").onchange=function(){view=+this.value;render()};
+$("start").value=ST.start||"";
+$("start").onchange=function(){ST.start=this.value;save();var p=curPos();if(p&&p.w!=null)view=p.w;render()};
+var p0=curPos();if(p0&&p0.w!=null)view=p0.w;
+render();
+</script>
+</body>
+</html>

@@ -1390,6 +1390,7 @@ function totals(){var l=getLog(),q=0,a=0,m=0,n=0;Object.keys(l).forEach(function
 function streak(){var l=getLog(),d=new Date(),c=0;if(!worked(l[dkey(d)]))d=shiftDay(d,-1);while(worked(l[dkey(d)])){c++;d=shiftDay(d,-1)}return c}
 function fmtH(m){var h=m/60;return (h>=10?Math.round(h):Math.round(h*10)/10).toString().replace(".",",")+"h"}
 function pctTxt(a,q){return q>0?(Math.round(a*1000/q)/10).toString().replace(".",",")+"%":"-"}
+window.addEventListener("load",function(){var a=document.createElement("a");a.href="https://dionatansll.github.io/plano-pcies/pmmg.html";a.target="_blank";a.rel="noopener";a.textContent="PM-MG";a.title="Plano PM-MG Soldado";a.style.cssText="position:fixed;left:12px;bottom:12px;z-index:9999;padding:8px 14px;border-radius:20px;background:#1d7a4d;color:#fff;font:600 14px system-ui,Arial,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.3)";document.body.appendChild(a)});
 function curWeek(){var wk=firstOpen();return wk>=W.length?W.length-1:wk}
 function renderTop(){var t=totals();$("s-dias").textContent=t.n;$("s-horas").textContent=fmtH(t.m);$("s-seq").textContent=streak();$("s-taxa").textContent=pctTxt(t.a,t.q)}
 var metaDay=null,metaWeek=null;
