@@ -58,6 +58,7 @@ details summary{cursor:pointer;color:var(--ac);font-size:.85rem;margin-top:2px}
   <div class="tabs">
     <button id="t-plan" class="on">Plano por semana</button>
     <button id="t-cont">Conteúdo e matérias</button>
+    <button id="t-foco">O que mais cai</button>
   </div>
 
   <div id="v-plan">
@@ -72,6 +73,8 @@ details summary{cursor:pointer;color:var(--ac);font-size:.85rem;margin-top:2px}
   </div>
 
   <div id="v-cont" class="hide"></div>
+  <div id="v-foco" class="hide"><p class="note">Contagem das 455 questões de provas anteriores de Soldado Combatente da PMMG que estão no TEC, de vários anos. <a href="https://www.tecconcursos.com.br/questoes/cadernos/112402883" target="_blank" rel="noopener">abrir o caderno das provas anteriores</a>. O programa usado é o do edital DRH/CRS nº 10/2024 (20 questões de Português, 10 de Lógico-Matemático, 10 de Direito e Direitos Humanos, 5 de Literatura, 5 de Inglês).</p><div class="card"><h3>Português</h3><ul><li><b>Interpretação de textos</b>: 33 questões, o que mais cai</li><li><b>Concordância verbal e nominal</b>: 5</li><li><b>Pontuação, tempos e modos verbais, porquês, tipologia, elementos da comunicação, frase e oração</b>: 4 cada</li><li><b>Figuras de linguagem, coesão, tipos de discurso, classes de palavras</b>: 3 cada</li></ul></div><div class="card"><h3>Constituição</h3><ul><li><b>Direitos e deveres individuais e coletivos</b>: 12, o que mais cai <span class="note">(questões 7 a 18)</span></li><li><b>Princípios fundamentais</b>: 6 <span class="note">(questões 1 a 6)</span></li><li><b>Segurança pública</b>: 5 <span class="note">(questões 43 a 47)</span></li><li><b>Administração pública (disposições gerais)</b>: 4</li><li><b>Nacionalidade, Forças Armadas, tribunais dos estados</b>: 3 cada</li></ul></div><div class="card"><h3>Direitos Humanos e LINDB</h3><ul><li><b>Declaração Universal dos Direitos Humanos</b>: 7 <span class="note">(questões 111 a 117)</span></li><li><b>Convenção Americana</b>: 3 <span class="note">(questões 119 a 121)</span></li><li><b>LINDB</b>: 2 <span class="note">(questões 180 e 181)</span></li></ul></div><div class="card"><h3>Matemática e Estatística</h3><ul><li><b>Porcentagem</b>: 6, o que mais cai <span class="note">(questões 428 a 433)</span></li><li><b>Tabelas, gráficos, média e medidas de posição</b>: cerca de 20 <span class="note">(questões 129 a 148)</span></li><li><b>Regra de três, unidades de medida, análise combinatória, progressão, exponencial</b>: 2 cada</li><li><b>Lógica (argumentos, sequências)</b>: poucas</li></ul></div><div class="card"><h3>Literatura e Inglês</h3><ul><li><b>Literatura</b>: 10 questões de escolas literárias, incluindo Graciliano Ramos e Guimarães Rosa; comece pelos dois livros do edital <span class="note">(questões 411 a 420)</span></li><li><b>Inglês</b>: interpretação de texto é quase tudo (8 de 9) <span class="note">(questões 285 a 293)</span></li></ul></div><p class="note">O que pular neste caderno, porque não está no edital de 2024: Direito Penal e Penal Militar (51 a 110), Geografia e História (149 a 172), Informática (173 a 179) e Código de Ética e leis especiais (183 a 284).</p></div>
+
 </div>
 
 <script>
@@ -173,8 +176,8 @@ function renderCont(){
     box.appendChild(c);
   });
 }
-function tab(p){$("v-plan").className=p?"":"hide";$("v-cont").className=p?"hide":"";$("t-plan").className=p?"on":"";$("t-cont").className=p?"":"on"}
-$("t-plan").onclick=function(){tab(true)};$("t-cont").onclick=function(){tab(false);renderCont()};
+function tab(p){["plan","cont","foco"].forEach(function(k){$("v-"+k).className=k===p?"":"hide";$("t-"+k).className=k===p?"on":""})}
+$("t-plan").onclick=function(){tab("plan")};$("t-cont").onclick=function(){tab("cont");renderCont()};$("t-foco").onclick=function(){tab("foco")};
 $("prev").onclick=function(){view=Math.max(0,view-1);render()};
 $("next").onclick=function(){view=Math.min(P.length-1,view+1);render()};
 $("wsel").onchange=function(){view=+this.value;render()};
