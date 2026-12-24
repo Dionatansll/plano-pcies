@@ -65,7 +65,7 @@ details summary{cursor:pointer;color:var(--ac);font-size:.85rem;margin-top:2px}
   </div>
 
   <div id="v-plan">
-    <p class="note">Comparado com o edital DRH/CRS nº 10/2024: <span class="sel f">pode pular</span> não está no programa; <span class="sel b">opcional</span> não caiu nas provas anteriores, deixe para o fim. <b>Falta no plano</b> e precisa estudar à parte: os livros <i>Campo Geral</i> e <i>Vidas Secas</i>, áreas e volumes, orações reduzidas e fonemas.</p>
+    <p class="note">Cronograma ajustado ao edital DRH/CRS nº 10/2024: saíram regressão, estimação e outras aulas que não vale estudar, e entraram Literatura, áreas e volumes, fonemas e orações reduzidas. O caderno de Literatura é sobre o Modernismo (período dos dois autores), não sobre o enredo dos livros.</p>
     <div class="row">
       <button id="prev">&larr;</button>
       <select id="wsel"></select>
@@ -101,10 +101,19 @@ var SIM={"0":112115385,"1":112115449,"2":112209726,"3":112215582,"4":112215690,"
 var DN=["Sábado","Domingo","Segunda","Terça","Quarta","Quinta","Sexta"];
 function tec(id){return "https://www.tecconcursos.com.br/questoes/cadernos/"+id}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-var FORA={"Regressão Linear Simples":1,"Regressão Múltipla":1,"Regressão Logística":1};
-var BAIXA={"Estimação Pontual":1,"Estimação Intervalar":1,"Distribuições Amostrais":1,"Tamanho Amostral - Dimensionamento de amostras":1,"Assimetria e Curtose":1};
-function selo(n){return FORA[n]?" <span class=\"sel f\">pode pular: não está no edital</span>":BAIXA[n]?" <span class=\"sel b\">opcional: não caiu nas provas anteriores</span>":""}
-function lessonsHtml(x){var L=LS[x[0]].slice(x[2],x[3]),h="",lt=-1;L.forEach(function(l){if(l[2]!==lt){lt=l[2];h+="<div class=\"tp\">"+esc(TP[x[0]][l[2]])+"</div>"}h+="<div class=\"les\">• "+esc(l[0])+" <b>("+l[1]+" min)</b>"+selo(l[0])+"</div>"});return "<div class=\"ls\">"+h+"</div>"}
+var HIDE={"Regressão Linear Simples":1,"Regressão Múltipla":1,"Regressão Logística":1,"Estimação Pontual":1,"Estimação Intervalar":1,"Distribuições Amostrais":1,"Tamanho Amostral - Dimensionamento de amostras":1,"Assimetria e Curtose":1};
+function vis(l){return !HIDE[l[0]]}
+SUBJ.LIT="Literatura (ler o livro)";SUBJ.AV="Áreas e volumes (sem vídeo no curso)";SUBJ.PT2="Português: complemento (sem vídeo no curso)";
+LS.LIT=[["Leitura de Vidas Secas, de Graciliano Ramos",58,0],["Leitura de Campo Geral, de Guimarães Rosa",68,1]];TP.LIT=["Vidas Secas","Campo Geral"];
+LS.AV=[["Áreas de triângulos, quadriláteros, polígonos e círculo; volumes de prismas e cilindros",55,0]];TP.AV=["Áreas e volumes"];
+LS.PT2=[["Fonemas: fonema e letra, dígrafos e encontros vocálicos e consonantais",20,0],["Orações reduzidas de infinitivo, gerúndio e particípio",20,1]];TP.PT2=["Fonemas","Orações reduzidas"];
+P[0][0]=P[0][0].map(function(x){return x[0]==="RLM"?["LIT",58,0,1]:x}).concat([["PT2",20,0,1]]);
+P[1][1]=P[1][1].map(function(x){return x[0]==="RLM"?["AV",55,0,1]:x}).concat([["PT2",20,1,2]]);
+P[2][2]=P[2][2].map(function(x){return x[0]==="RLM"?["LIT",68,1,2]:x});
+P.forEach(function(w){w.forEach(function(d){d.forEach(function(x){var L=LS[x[0]].slice(x[2],x[3]);if(!L.every(vis))x[1]=L.filter(vis).reduce(function(t,l){return t+l[1]},0)})})});
+QC["3-RLM"]=112403762;QC["23-RLM"]=112403800;QC["6-AV"]=112403837;QC["0-PT2"]=112403851;QC["6-PT2"]=112403866;QC["12-LIT"]=112403904;QC["0-LIT"]=0;
+SIM[0]=112403973;SIM[1]=112404047;SIM[2]=112404207;SIM[4]=112404126;
+function lessonsHtml(x){var L=LS[x[0]].slice(x[2],x[3]).filter(vis),h="",lt=-1;L.forEach(function(l){if(l[2]!==lt){lt=l[2];h+="<div class=\"tp\">"+esc(TP[x[0]][l[2]])+"</div>"}h+="<div class=\"les\">• "+esc(l[0])+" <b>("+l[1]+" min)</b>"+"</div>"});return "<div class=\"ls\">"+h+"</div>"}
 var KEY="pmmg_v2",ST;
 try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
 ST.done=ST.done||{};ST.top=ST.top||{};
@@ -146,7 +155,7 @@ function render(){
         lb.appendChild(cb);lb.appendChild(sp);el.appendChild(lb);
         if(d[k+1]&&d[k+1][0]===x[0])return;
         var q=QC[g+"-"+x[0]],qd=document.createElement("div");qd.className="ls";
-        qd.innerHTML=q?"<a href=\""+tec(q)+"\" target=\"_blank\" rel=\"noopener\">abrir caderno de "+(g<N15?15:10)+" questões no TEC</a>":"Caderno de questões desta matéria: ainda não criado.";
+        qd.innerHTML=q?"<a href=\""+tec(q)+"\" target=\"_blank\" rel=\"noopener\">abrir caderno de "+(g<N15?15:10)+" questões no TEC</a>":q===0?"Sem caderno hoje: faça a leitura. As questões de Literatura vêm com o segundo livro.":"Caderno de questões desta matéria: ainda não criado.";
         el.appendChild(qd);
       });
     }else{
@@ -166,18 +175,18 @@ function render(){
 }
 function renderCont(){
   var box=$("v-cont");box.innerHTML="<p class='note'>Todas as aulas de cada matéria do seu curso da Nova, na ordem. Marque os tópicos que já estudou.</p>";
-  ["LP","RLM","CF","LINDB","DH","ING"].forEach(function(s){
-    var tm=0;LS[s].forEach(function(l){tm+=l[1]});
+  ["LP","PT2","LIT","RLM","AV","CF","LINDB","DH","ING"].forEach(function(s){
+    var tm=0,V=LS[s].filter(vis);V.forEach(function(l){tm+=l[1]});
     var c=document.createElement("div");c.className="card";
-    var h=document.createElement("h3");h.textContent=SUBJ[s]+" · "+LS[s].length+" aulas · "+fmt(tm);c.appendChild(h);
+    var h=document.createElement("h3");h.textContent=SUBJ[s]+" · "+V.length+" aulas · "+fmt(tm);c.appendChild(h);
     TP[s].forEach(function(t,i){
-      var key=s+"-"+i,lb=document.createElement("label"),cb=document.createElement("input"),ls=LS[s].filter(function(l){return l[2]===i});
+      var key=s+"-"+i,lb=document.createElement("label"),cb=document.createElement("input"),ls=LS[s].filter(function(l){return l[2]===i&&vis(l)});if(!ls.length)return;
       var mn=ls.reduce(function(a,l){return a+l[1]},0);
       cb.type="checkbox";cb.checked=!!ST.top[key];lb.className="it"+(cb.checked?" done":"");
       cb.addEventListener("change",function(){ST.top[key]=cb.checked;save();lb.className="it"+(cb.checked?" done":"")});
       var sp=document.createElement("span");sp.textContent=t+" ("+ls.length+" aulas, "+fmt(mn)+")";lb.appendChild(cb);lb.appendChild(sp);c.appendChild(lb);
       var d=document.createElement("details"),sm=document.createElement("summary");sm.textContent="ver aulas";d.appendChild(sm);
-      var dv=document.createElement("div");dv.className="ls";dv.innerHTML=ls.map(function(l){return "<div class=\"les\">• "+esc(l[0])+" <b>("+l[1]+" min)</b>"+selo(l[0])+"</div>"}).join("");d.appendChild(dv);c.appendChild(d);
+      var dv=document.createElement("div");dv.className="ls";dv.innerHTML=ls.map(function(l){return "<div class=\"les\">• "+esc(l[0])+" <b>("+l[1]+" min)</b>"+"</div>"}).join("");d.appendChild(dv);c.appendChild(d);
     });
     if(s==="LP"){var lb2=document.createElement("div");lb2.className="note";lb2.textContent="Literatura (em PDF): material em PDF na Nova, sem vídeo.";c.appendChild(lb2)}
     box.appendChild(c);
