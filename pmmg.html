@@ -39,6 +39,9 @@ label.it.done{color:var(--mut);text-decoration:line-through}
 .les b{font-weight:400;opacity:.8}
 details summary{cursor:pointer;color:var(--ac);font-size:.85rem;margin-top:2px}
 .note{font-size:.85rem;color:var(--mut)}
+.sel{display:inline-block;font-size:.72rem;padding:0 6px;border-radius:8px;border:1px solid}
+.sel.f{color:#c0392b}
+.sel.b{color:#b7791f}
 </style>
 </head>
 <body>
@@ -62,6 +65,7 @@ details summary{cursor:pointer;color:var(--ac);font-size:.85rem;margin-top:2px}
   </div>
 
   <div id="v-plan">
+    <p class="note">Comparado com o edital DRH/CRS nº 10/2024: <span class="sel f">pode pular</span> não está no programa; <span class="sel b">opcional</span> não caiu nas provas anteriores, deixe para o fim. <b>Falta no plano</b> e precisa estudar à parte: os livros <i>Campo Geral</i> e <i>Vidas Secas</i>, áreas e volumes, orações reduzidas e fonemas.</p>
     <div class="row">
       <button id="prev">&larr;</button>
       <select id="wsel"></select>
@@ -97,7 +101,10 @@ var SIM={"0":112115385,"1":112115449,"2":112209726,"3":112215582,"4":112215690,"
 var DN=["Sábado","Domingo","Segunda","Terça","Quarta","Quinta","Sexta"];
 function tec(id){return "https://www.tecconcursos.com.br/questoes/cadernos/"+id}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function lessonsHtml(x){var L=LS[x[0]].slice(x[2],x[3]),h="",lt=-1;L.forEach(function(l){if(l[2]!==lt){lt=l[2];h+="<div class=\"tp\">"+esc(TP[x[0]][l[2]])+"</div>"}h+="<div class=\"les\">• "+esc(l[0])+" <b>("+l[1]+" min)</b></div>"});return "<div class=\"ls\">"+h+"</div>"}
+var FORA={"Regressão Linear Simples":1,"Regressão Múltipla":1,"Regressão Logística":1};
+var BAIXA={"Estimação Pontual":1,"Estimação Intervalar":1,"Distribuições Amostrais":1,"Tamanho Amostral - Dimensionamento de amostras":1,"Assimetria e Curtose":1};
+function selo(n){return FORA[n]?" <span class=\"sel f\">pode pular: não está no edital</span>":BAIXA[n]?" <span class=\"sel b\">opcional: não caiu nas provas anteriores</span>":""}
+function lessonsHtml(x){var L=LS[x[0]].slice(x[2],x[3]),h="",lt=-1;L.forEach(function(l){if(l[2]!==lt){lt=l[2];h+="<div class=\"tp\">"+esc(TP[x[0]][l[2]])+"</div>"}h+="<div class=\"les\">• "+esc(l[0])+" <b>("+l[1]+" min)</b>"+selo(l[0])+"</div>"});return "<div class=\"ls\">"+h+"</div>"}
 var KEY="pmmg_v2",ST;
 try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
 ST.done=ST.done||{};ST.top=ST.top||{};
@@ -170,7 +177,7 @@ function renderCont(){
       cb.addEventListener("change",function(){ST.top[key]=cb.checked;save();lb.className="it"+(cb.checked?" done":"")});
       var sp=document.createElement("span");sp.textContent=t+" ("+ls.length+" aulas, "+fmt(mn)+")";lb.appendChild(cb);lb.appendChild(sp);c.appendChild(lb);
       var d=document.createElement("details"),sm=document.createElement("summary");sm.textContent="ver aulas";d.appendChild(sm);
-      var dv=document.createElement("div");dv.className="ls";dv.innerHTML=ls.map(function(l){return "<div class=\"les\">• "+esc(l[0])+" <b>("+l[1]+" min)</b></div>"}).join("");d.appendChild(dv);c.appendChild(d);
+      var dv=document.createElement("div");dv.className="ls";dv.innerHTML=ls.map(function(l){return "<div class=\"les\">• "+esc(l[0])+" <b>("+l[1]+" min)</b>"+selo(l[0])+"</div>"}).join("");d.appendChild(dv);c.appendChild(d);
     });
     if(s==="LP"){var lb2=document.createElement("div");lb2.className="note";lb2.textContent="Literatura (em PDF): material em PDF na Nova, sem vídeo.";c.appendChild(lb2)}
     box.appendChild(c);
