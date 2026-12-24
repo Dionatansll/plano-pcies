@@ -73,7 +73,7 @@ details summary{cursor:pointer;color:var(--ac);font-size:.85rem;margin-top:2px}
       <span class="note" id="wtxt"></span>
     </div>
     <div class="grid" id="days"></div>
-    <p class="note">Rotina da semana: sábado a quarta, cerca de 2 h de vídeo da Nova por dia, e depois de cada aula o caderno de 15 questões da mesma matéria no TEC (mais ou menos 30 min por matéria). Quinta: simulado de 100 questões. Sexta: revisão dos temas que mais errou. Comece em um sábado. As aulas foram encaixadas nos dias pelo tempo do plano da Nova, então um dia pode variar 1 ou 2 minutos. Os cadernos de questões das 15 semanas já estão prontos.</p>
+    <p class="note">Rotina da semana: sábado a quarta, cerca de 2 h de vídeo da Nova por dia, e depois de cada aula o caderno de 15 questões da mesma matéria no TEC (mais ou menos 30 min por matéria). Quinta: simulado de 100 questões e uma redação de 20 a 25 linhas. Sexta: revisão dos temas que mais errou. Comece em um sábado. As aulas foram encaixadas nos dias pelo tempo do plano da Nova, então um dia pode variar 1 ou 2 minutos. Os cadernos de questões das 15 semanas já estão prontos.</p>
   </div>
 
   <div id="v-cont" class="hide"></div>
@@ -98,6 +98,7 @@ var P=[[[["LP",70,0,4],["RLM",58,0,1]],[["CF",73,0,4],["ING",63,0,3]],[["DH",66,
 var QC={"0-LP":112316637,"0-RLM":112316700,"1-CF":112316729,"1-ING":112316781,"2-DH":112316809,"2-LINDB":112316839,"3-LP":112316875,"3-RLM":112316903,"4-CF":112316925,"4-ING":112316965,"5-DH":112317006,"5-LP":112317031,"6-RLM":112317064,"6-CF":112317097,"7-ING":112317121,"7-DH":112317150,"8-LP":112317183,"8-RLM":112317229,"9-CF":112317252,"9-ING":112317284,"10-LP":112317326,"10-RLM":112317355,"11-CF":112317381,"11-ING":112317404,"12-LP":112317442,"12-RLM":112317482,"13-CF":112317505,"13-ING":112317534,"14-LP":112317560,"14-RLM":112317589,"15-CF":112317613,"15-ING":112317640,"16-LP":112317667,"16-RLM":112317717,"17-CF":112317742,"17-ING":112317758,"18-LP":112317815,"19-RLM":112317855,"19-CF":112317899,"20-ING":112317925,"20-LP":112317990,"21-RLM":112318035,"21-CF":112318048,"22-ING":112318067,"22-LP":112318089,"23-RLM":112318118,"23-CF":112318152,"24-ING":112318173,"24-LP":112318197,"25-RLM":112318223,"25-CF":112318255,"26-ING":112318293,"26-LP":112318318,"27-RLM":112318348,"27-CF":112318374,"28-ING":112318401,"28-LP":112318428,"29-RLM":112318479,"29-CF":112318506,"30-ING":112318534,"30-LP":112318561,"31-RLM":112318597,"31-CF":112318617,"32-ING":112318645,"32-LP":112318668,"33-RLM":112318698,"33-CF":112318719,"34-ING":112318752,"35-RLM":112318806,"35-CF":112318831,"36-ING":112318860,"36-LP":112318889,"37-RLM":112318935,"37-CF":112318954,"38-ING":112318982,"38-LP":112319006,"39-RLM":112319027,"39-CF":112319047,"40-ING":112319104,"40-LP":112319131,"41-RLM":112319156,"41-CF":112319176,"42-ING":112319201,"42-LP":112319229,"43-RLM":112319278,"43-CF":112319325,"44-ING":112319363,"44-LP":112319413,"45-RLM":112319440,"45-CF":112319458,"46-ING":112319491,"46-LP":112319520,"47-RLM":112319534,"47-ING":112319560,"48-LP":112319586,"48-RLM":112319618,"49-ING":112319648,"49-LP":112319676,"50-RLM":112319717,"50-ING":112319742,"51-LP":112319780,"51-RLM":112319799,"52-ING":112319850,"52-LP":112319881,"53-RLM":112319913,"53-ING":112319945,"54-LP":112319971,"54-RLM":112320026,"55-ING":112320071,"55-LP":112320105,"56-RLM":112320120,"56-ING":112320144,"57-LP":112320172,"57-RLM":112320188,"58-ING":112320225,"58-LP":112320242,"59-RLM":112320261,"59-LP":112320285,"60-RLM":112320315,"60-LP":112320343,"61-RLM":112320381,"61-LP":112320413,"62-RLM":112320451,"62-LP":112320465,"63-RLM":112320511,"63-LP":112320542,"64-RLM":112320564,"64-LP":112320594,"65-RLM":112320610,"65-LP":112320631,"66-RLM":112320681,"66-LP":112320723,"67-RLM":112320743,"67-LP":112320773,"68-RLM":112320799,"68-LP":112320842,"69-RLM":112320884,"69-LP":112320902,"70-RLM":112320937,"71-RLM":112320977,"72-RLM":112321006,"73-RLM":112321035,"74-RLM":112321064,"34-LP":112318773};
 var N15=999;
 var SIM={"0":112115385,"1":112115449,"2":112209726,"3":112215582,"4":112215690,"5":112215832,"6":112217168,"7":112216058,"8":112216174,"9":112216253,"10":112216356,"11":112216496,"12":112216585,"13":112216703,"14":112216793};
+var RED=["O papel da Polícia Militar na construção da confiança com a comunidade","Violência contra a mulher: desafios para a proteção das vítimas","O uso de câmeras corporais por policiais: segurança e transparência","Direitos humanos e segurança pública: conflito ou complemento?","Os efeitos da desinformação nas redes sociais sobre a segurança da população","Violência nas escolas: como prevenir","O combate ao tráfico de drogas e a proteção da juventude","Violência no trânsito e a responsabilidade do cidadão","Crimes virtuais: como proteger a população na era digital","Saúde mental dos profissionais de segurança pública","A tecnologia como aliada no combate à criminalidade","O racismo e os desafios para uma abordagem policial justa","A proteção da pessoa idosa contra a violência","Desigualdade social e criminalidade no Brasil","A participação da sociedade na segurança pública (art. 144 da Constituição)"];
 var DN=["Sábado","Domingo","Segunda","Terça","Quarta","Quinta","Sexta"];
 function tec(id){return "https://www.tecconcursos.com.br/questoes/cadernos/"+id}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -142,12 +143,12 @@ function render(){
   var sel=$("wsel");if(!sel.options.length){P.forEach(function(w,i){var o=document.createElement("option");o.value=i;o.textContent="Semana "+(i+1);sel.appendChild(o)})}
   sel.value=view;
   var wm=P[view].reduce(function(a,d){return a+dayMin(d)},0);
-  $("wtxt").textContent=fmt(wm)+" de vídeo nesta semana · quinta: simulado · sexta: revisão";
+  $("wtxt").textContent=fmt(wm)+" de vídeo nesta semana · quinta: simulado e redação · sexta: revisão";
   var box=$("days");box.innerHTML="";
   for(var di=0;di<7;di++){(function(di){
     var d=P[view][di]||[],isT=pos&&pos.w===view&&pos.d===di,g=view*5+di;
     var el=document.createElement("div");el.className="day"+(isT?" today":"");
-    var h=document.createElement("h3");h.innerHTML="<b>"+DN[di]+(isT?" (hoje)":"")+"</b><span>"+(di<5?(d.length?fmt(dayMin(d))+" de vídeo":"livre"):di===5?"simulado":"revisão")+"</span>";el.appendChild(h);
+    var h=document.createElement("h3");h.innerHTML="<b>"+DN[di]+(isT?" (hoje)":"")+"</b><span>"+(di<5?(d.length?fmt(dayMin(d))+" de vídeo":"livre"):di===5?"simulado e redação":"revisão")+"</span>";el.appendChild(h);
     if(di<5){
       d.forEach(function(x,k){
         var key=view+"-"+di+"-"+k,lb=document.createElement("label"),cb=document.createElement("input");
@@ -172,6 +173,13 @@ function render(){
         sp.innerHTML="Revisão dos temas que mais errou no simulado de quinta <span class='tag'>2 h</span><div class=\"ls\">No caderno do simulado, aba Estatísticas, veja as matérias abaixo de 65%, clique em Criar caderno com erradas e refaça. Releia a aula do que errou mais.</div>";
       }
       lb.appendChild(cb);lb.appendChild(sp);el.appendChild(lb);
+      if(di===5){
+        var rk=view+"-red",rl=document.createElement("label"),rc=document.createElement("input"),rs=document.createElement("span");
+        rc.type="checkbox";rc.checked=!!ST.done[rk];rl.className="it"+(rc.checked?" done":"");
+        rc.addEventListener("change",function(){ST.done[rk]=rc.checked;save();render()});
+        rs.innerHTML="Redação de 20 a 25 linhas <span class='tag'>1 h</span><div class=\"ls\"><b>Tema:</b> "+RED[view]+"</div><div class=\"ls\">Texto dissertativo-argumentativo: introdução com a sua opinião, dois parágrafos de argumentos e conclusão. Escreva à mão e sem consulta.</div>";
+        rl.appendChild(rc);rl.appendChild(rs);el.appendChild(rl);
+      }
     }
     box.appendChild(el);
   })(di)}
