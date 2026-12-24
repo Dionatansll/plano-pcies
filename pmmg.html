@@ -42,6 +42,11 @@ details summary{cursor:pointer;color:var(--ac);font-size:.85rem;margin-top:2px}
 .sel{display:inline-block;font-size:.72rem;padding:0 6px;border-radius:8px;border:1px solid}
 .sel.f{color:#c0392b}
 .sel.b{color:#b7791f}
+.placar{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:6px 0 10px}
+.placar label{display:flex;flex-direction:column;font-size:.72rem;color:var(--mut)}
+.placar input{width:62px;padding:3px 5px;font:inherit;font-size:.85rem}
+.nota{padding:4px 9px;border-radius:6px;font-size:.85rem;color:#fff}
+.nota.ok{background:#1e7e34}.nota.no{background:#c62828}
 </style>
 </head>
 <body>
@@ -121,6 +126,25 @@ var KEY="pmmg_v2",ST;
 try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
 ST.done=ST.done||{};ST.top=ST.top||{};
 function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+ST.res=ST.res||{};
+function placar(id){
+  var box=document.createElement("div"),out=document.createElement("b"),r=ST.res[id]||{},inp={};
+  box.className="placar";out.className="nota";
+  [["a","Acertos"],["e","Erros"],["n","Anuladas"]].forEach(function(c){
+    var l=document.createElement("label"),i=document.createElement("input");
+    l.textContent=c[1];i.type="number";i.min="0";i.step="1";i.inputMode="numeric";i.value=r[c[0]]||"";inp[c[0]]=i;
+    i.addEventListener("input",function(){ST.res[id]={a:inp.a.value,e:inp.e.value,n:inp.n.value};save();calc()});
+    l.appendChild(i);box.appendChild(l);
+  });
+  function calc(){
+    var a=Math.max(0,parseInt(inp.a.value,10)||0),e=Math.max(0,parseInt(inp.e.value,10)||0),t=a+e;
+    out.style.display=t?"":"none";if(!t)return;
+    var p=a*100/t,ok=p>=70;
+    out.className="nota "+(ok?"ok":"no");
+    out.textContent=(Math.floor(p*10)/10).toString().replace(".",",")+"% "+(ok?"· passou":"· revisar");
+  }
+  box.appendChild(out);calc();return box;
+}
 function $(id){return document.getElementById(id)}
 function fmt(m){var h=Math.floor(m/60),r=m%60;return (h?h+" h ":"")+(r||!h?r+" min":"").trim()}
 function dayMin(d){return d.reduce(function(a,x){return a+x[1]},0)}
@@ -160,8 +184,9 @@ function render(){
         var q=QC[g+"-"+x[0]],qd=document.createElement("div");qd.className="ls";
         qd.innerHTML=q?"<a href=\""+tec(q)+"\" target=\"_blank\" rel=\"noopener\">abrir caderno de "+(g<N15?15:10)+" questões no TEC</a>":"Caderno de questões desta matéria: ainda não criado.";
         el.appendChild(qd);
+        if(q)el.appendChild(placar(q));
       });
-      if(EXTRA[g]){var ex=document.createElement("div");ex.className="ls";ex.innerHTML="<a href=\""+tec(EXTRA[g])+"\" target=\"_blank\" rel=\"noopener\">abrir mais 15 questões dos temas de hoje</a>";el.appendChild(ex)}
+      if(EXTRA[g]){var ex=document.createElement("div");ex.className="ls";ex.innerHTML="<a href=\""+tec(EXTRA[g])+"\" target=\"_blank\" rel=\"noopener\">abrir mais 15 questões dos temas de hoje</a>";el.appendChild(ex);el.appendChild(placar(EXTRA[g]))}
     }else{
       var key=view+"-x"+di,lb=document.createElement("label"),cb=document.createElement("input"),sp=document.createElement("span");
       cb.type="checkbox";cb.checked=!!ST.done[key];lb.className="it"+(cb.checked?" done":"");
@@ -170,9 +195,10 @@ function render(){
         sp.innerHTML="Simulado de 100 questões da semana <span class='tag'>2 h</span>";
         var q=SIM[view];sp.innerHTML+="<div class=\"ls\">"+(q?"<a href=\""+tec(q)+"\" target=\"_blank\" rel=\"noopener\">abrir simulado no TEC</a>":"Simulado desta semana: ainda não criado.")+"</div>";
       }else{
-        sp.innerHTML="Revisão dos temas que mais errou no simulado de quinta <span class='tag'>2 h</span><div class=\"ls\">No caderno do simulado, aba Estatísticas, veja as matérias abaixo de 65%, clique em Criar caderno com erradas e refaça. Releia a aula do que errou mais.</div>";
+        sp.innerHTML="Revisão dos temas que mais errou no simulado de quinta <span class='tag'>2 h</span><div class=\"ls\">No caderno do simulado, aba Estatísticas, veja as matérias abaixo de 70%, clique em Criar caderno com erradas e refaça. Releia a aula do que errou mais.</div>";
       }
       lb.appendChild(cb);lb.appendChild(sp);el.appendChild(lb);
+      if(di===5&&SIM[view])el.appendChild(placar(SIM[view]));
       if(di===5){
         var rk=view+"-red",rl=document.createElement("label"),rc=document.createElement("input"),rs=document.createElement("span");
         rc.type="checkbox";rc.checked=!!ST.done[rk];rl.className="it"+(rc.checked?" done":"");
