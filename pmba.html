@@ -109,6 +109,9 @@ function tec(id){return "https://www.tecconcursos.com.br/questoes/cadernos/"+id}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function vis(l){return true}
 var EXTRA={};
+/* cadernos já aumentados para 30 questões; os demais têm 15 */
+var Q30=[112681947,112682083,112682130,112682184,112682224,112682282];
+function nq(id){return Q30.indexOf(id)>=0?30:15}
 function lessonsHtml(x){var L=LS[x[0]].slice(x[2],x[3]).filter(vis),h="",lt=-1;L.forEach(function(l){if(l[2]!==lt){lt=l[2];h+="<div class=\"tp\">"+esc(TP[x[0]][l[2]])+"</div>"}h+="<div class=\"les\">• "+esc(l[0])+" <b>("+l[1]+" min"+(l[3]?", sem vídeo":"")+")</b>"+"</div>"});return "<div class=\"ls\">"+h+"</div>"}
 var KEY="pmba_v1",ST;
 try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
@@ -180,8 +183,8 @@ function render(){
         lb.appendChild(cb);lb.appendChild(sp);el.appendChild(lb);
         if(d[k+1]&&d[k+1][0]===x[0])return;
         var q=QC[g+"-"+x[0]],qd=document.createElement("div");qd.className="ls";
-        var ids=(q?[q]:[]).concat(Q2[g+"-"+x[0]]||[]),fa=30-15*ids.length;
-        qd.innerHTML=ids.map(function(id,n){return "<div><a href='"+tec(id)+"' target='_blank' rel='noopener'>abrir caderno "+(n+1)+" no TEC (15 questões)</a></div>"}).join("")+(fa>0?filtros(TQ[g+"-"+x[0]],ids.length?"faltam 15 para completar 30: ver assuntos":"monte 30 questões no TEC: ver assuntos"):"");
+        var ids=(q?[q]:[]).concat(Q2[g+"-"+x[0]]||[]),fa=30-ids.reduce(function(t,id){return t+nq(id)},0);
+        qd.innerHTML=ids.map(function(id,n){return "<div><a href='"+tec(id)+"' target='_blank' rel='noopener'>abrir caderno "+(n+1)+" no TEC ("+nq(id)+" questões)</a></div>"}).join("")+(fa>0?filtros(TQ[g+"-"+x[0]],ids.length?"faltam 15 para completar 30: ver assuntos":"monte 30 questões no TEC: ver assuntos"):"");
         el.appendChild(qd);
         el.appendChild(placar(q||"m"+g+"-"+x[0]));
       });
